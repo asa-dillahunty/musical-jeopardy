@@ -1,0 +1,105 @@
+@use "../../variables.scss" as *;
+@use "spotifySignIn" as spotify;
+
+$art-graphite: #313236;
+$cassette-silver: #bcbec3;
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: min(calc(100% - 3rem), 55rem);
+  margin: clamp(2rem, 8vw, 6rem) auto;
+  border: 3px solid $ink;
+  background: $paper;
+  box-shadow: 9px 9px 0 $ink;
+  color: $ink;
+  text-align: left;
+}
+
+.copy {
+  align-self: center;
+  padding: clamp(1.25rem, 5vw, 3.5rem);
+
+  h1 {
+    margin: 0 0 1.3rem;
+    color: $jeopardy-blue;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -0.075em;
+  }
+
+  p {
+    margin: 1.4rem 0 0;
+    line-height: 1.5;
+  }
+
+  a {
+    color: $jeopardy-blue;
+    font-weight: 700;
+  }
+}
+
+.art {
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  padding: 1.5rem;
+  border-left: 3px solid $ink;
+  background: $art-graphite;
+}
+
+.cassette {
+  display: grid;
+  place-items: center;
+  width: min(90%, 18rem);
+  aspect-ratio: 1.62;
+  border: 3px solid $ink;
+  border-radius: 0.55rem;
+  background: $cassette-silver;
+  box-shadow: 7px 7px 0 $ink;
+  transform: rotate(-9deg);
+}
+
+.reels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 66%;
+  height: 33%;
+  margin-bottom: 11%;
+  padding: 0 8%;
+  border: 3px solid $ink;
+  border-radius: 99px;
+  background: $paper;
+
+  &::before,
+  &::after {
+    width: 25%;
+    aspect-ratio: 1;
+    border: 3px dashed $paper;
+    border-radius: 50%;
+    background: $ink;
+    content: "";
+  }
+}
+
+.spotify {
+  @include spotify.button($jeopardy-yellow);
+}
+
+@media (max-width: 40rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .art {
+    grid-row: 1;
+    border-left: 0;
+    border-bottom: 3px solid $ink;
+  }
+
+  .cassette {
+    width: min(70%, 13rem);
+  }
+}

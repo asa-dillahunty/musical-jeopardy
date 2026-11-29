@@ -17,6 +17,8 @@ import Login17 from "./pages/Login17";
 import Login18 from "./pages/Login18";
 import Login19 from "./pages/Login19";
 import Login20 from "./pages/Login20";
+import Login21 from "./pages/Login21";
+import Login22 from "./pages/Login22";
 import { Route, Routes, useLocation } from "react-router-dom";
 import FinalSubmission from "./pages/FinalSubmission";
 import AccessTokenHandler from "./pages/AccessTokenHandler";
@@ -63,6 +65,8 @@ function App() {
           <Route path="/login18" element={<Login18 />} />
           <Route path="/login19" element={<Login19 />} />
           <Route path="/login20" element={<Login20 />} />
+          <Route path="/login21" element={<Login21 />} />
+          <Route path="/login22" element={<Login22 />} />
           <Route path="/callback" element={<AccessTokenHandler />} />
           <Route path="/menu" element={<Menu />} />
 

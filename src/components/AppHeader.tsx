@@ -8,7 +8,7 @@ import { useRefreshAccessToken, useUserData } from "../util/spotifyAPI";
 import { GrLogout } from "react-icons/gr";
 import { isLocalEnv } from "../util/konami";
 
-const LAST_LOGIN_DRAFT = 20;
+const LAST_LOGIN_DRAFT = 22;
 
 export default function AppHeader() {
   const { pathname } = useLocation();
@@ -44,7 +44,9 @@ export default function AppHeader() {
                 type="button"
                 aria-label="Previous login preview"
                 disabled={loginIndex === 0}
-                onClick={() => navigate(loginIndex === 1 ? "/" : `/login${loginIndex - 1}`)}
+                onClick={() =>
+                  navigate(loginIndex === 1 ? "/" : `/login${loginIndex - 1}`)
+                }
               >
                 ←
               </button>
